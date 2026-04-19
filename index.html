@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday 💖</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #ffd1dc, #ff8fab);
+            color: white;
+            text-align: center;
+        }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        h1 {
+            font-size: 3rem;
+        }
+
+        #name {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .image {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 5px solid white;
+        }
+
+        .image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        #date {
+            margin: 15px;
+            font-size: 1.2rem;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            background: white;
+            color: #ff4d6d;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        button:hover {
+            background: #ff4d6d;
+            color: white;
+        }
+
+        /* POPUP */
+        .popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: rgba(0,0,0,0.6);
+            width: 100%;
+            height: 100%;
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card {
+            background: white;
+            color: black;
+            padding: 20px;
+            border-radius: 15px;
+            width: 300px;
+            text-align: center;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .close {
+            float: right;
+            cursor: pointer;
+            font-size: 20px;
+        }
+
+        @keyframes fadeIn {
+            from {transform: scale(0.8); opacity: 0;}
+            to {transform: scale(1); opacity: 1;}
+        }
+
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <h1>🎉 Happy Birthday 🎉</h1>
+        <h2 id="name"></h2>
+
+        <div class="image">
+            <img src="images/cantik.jpg" alt="">
+        </div>
+
+        <p id="date"></p>
+
+        <button id="openMessage">💌 Buka Pesan</button>
+    </section>
+
+    <div class="popup" id="popup">
+        <div class="card">
+            <span class="close">&times;</span>
+            <h2 id="titleLetter"></h2>
+            <p id="message"></p>
+        </div>
+    </div>
+
+    <canvas id="confetti"></canvas>
+
+    <script>
+        // 🎂 EDIT DI SINI
+        let nama = "Reztia Windy Tariska 💖";
+        let tanggalUltah = "20 April";
+        let pesan = "Barakallah Fii Umrik Bububbb 💖 May allah fill your life with light and joy. Happy Birthday.  Semoga panjang umur, sehat selalu, dan semua impianmu tercapai. Aku sayang Bububb!";
+
+        document.getElementById("name").innerText = nama;
+        document.getElementById("date").innerText = "🎂 " + tanggalUltah;
+
+        let messageEl = document.getElementById("message");
+        let titleEl = document.getElementById("titleLetter");
+
+        let i = 0;
+
+        function typeEffect() {
+            if (i < pesan.length) {
+                messageEl.innerHTML += pesan.charAt(i);
+                i++;
+                setTimeout(typeEffect, 50);
+            }
+        }
+
+        let popup = document.getElementById("popup");
+
+        document.getElementById("openMessage").onclick = () => {
+            popup.style.display = "flex";
+            titleEl.innerText = "💌 Untuk Kamu";
+            messageEl.innerHTML = "";
+            i = 0;
+            typeEffect();
+        };
+
+        document.querySelector(".close").onclick = () => {
+            popup.style.display = "none";
+        };
+
+        // 🎊 CONFETTI
+        const canvas = document.getElementById("confetti");
+        const ctx = canvas.getContext("2d");
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let particles = [];
+
+        for (let i = 0; i < 100; i++) {
+            particles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                r: Math.random() * 6
+            });
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = "white";
+
+            particles.forEach(p => {
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fill();
+
+                p.y += 2;
+                if (p.y > canvas.height) p.y = 0;
+            });
+        }
+
+        setInterval(draw, 30);
+    </script>
+
+</body>
+</html>
